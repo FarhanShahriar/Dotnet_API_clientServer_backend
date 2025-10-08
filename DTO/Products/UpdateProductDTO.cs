@@ -2,7 +2,7 @@
 
 namespace Server.DTO.Products
 {
-    public class ProductUpdateDTO
+    public class UpdateProductDTO
     {
         [StringLength(100, MinimumLength = 3)]
         public string? Name { get; set; }

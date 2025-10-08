@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using Server.Data;
 using Server.DTO.Products;
 using Server.Models;
@@ -41,7 +41,8 @@ namespace Server.Controllers
 
         // POST: api/products
         [HttpPost]
-        public async Task<ActionResult<Product>> CreateProduct(ProductCreateDto dto)
+        [Authorize(Roles = "Admin")]
+        public async Task<ActionResult<Product>> CreateProduct(CreateProductDTO dto)
         {
             var product = new Product()
             {
@@ -74,7 +75,8 @@ namespace Server.Controllers
 
         // PUT: api/products/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateProduct(Guid id, ProductUpdateDTO dto)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateProduct(Guid id, UpdateProductDTO dto)
         {
             var product = await _dbContext.Products.FindAsync(id);
 
@@ -127,6 +129,7 @@ namespace Server.Controllers
 
         // DELETE: api/products/{id}
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteProduct(Guid id)
         {
             var product = await _dbContext.Products.FindAsync(id);
