@@ -114,7 +114,9 @@ namespace Server.Controllers
             if (user == null)
                 return Unauthorized();
 
-            var order = await _context.Orders.FindAsync(id);
+            var order = await _context.Orders
+                .Include(o => o.User)
+                .FirstOrDefaultAsync(o => o.Id == id);
             if (order == null)
                 return NotFound();
 
@@ -136,6 +138,7 @@ namespace Server.Controllers
                 OrderItems = orderItems.Select(oi => new
                 {
                     ItemId = oi.Id,
+                    ProductId = oi.ProductId,
                     ProductName = oi.Product!.Name,
                     Quantity = oi.Quantity,
                     Price = oi.Price
