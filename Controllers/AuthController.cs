@@ -53,7 +53,16 @@ namespace Server.Controllers
                 return BadRequest(result.Errors);
 
             await _userManager.AddToRoleAsync(user, "Customer");
-            return Ok("Customer registered successfully (no password).");
+
+            var roles = await _userManager.GetRolesAsync(user);
+            var token = GenerateJwtToken(user, roles);
+
+            return Ok(new
+            {
+                message = "Customer registered successfully (no password).",
+                token = token
+            });
+
         }
 
         [HttpPost("Login")]
